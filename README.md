@@ -2,6 +2,9 @@
 
 SentimentPulse AI is a production-grade NLP operational control center designed to automate customer support ticket workflows. By feeding unstructured, multi-lingual customer reviews through a local transformer architecture, the system translates text into high-dimensional semantic embeddings, computes probability logits, and instantly routes urgent tickets to high-priority operational queues.
 
+## 🔗 Live Deployment
+You can interact with the live operational control center here: [SentimentPulse AI Live Dashboard](https://sentimentpulse-ai.streamlit.app/)
+
 ---
 
 ## 🚀 Core Technical Architecture
@@ -17,7 +20,7 @@ The platform architecture is split into decoupled layers to ensure lightweight e
 ## 🛠️ Performance Optimizations for Inference
 
 To ensure enterprise-level throughput during local inference, the engine incorporates specific production constraints:
-* **Gradient Deactivation (`torch.no_grad()`):** Disables PyTorch's autograd engine during forward-pass inference. This prevents the tracking of tracking histories, cuts memory footprint by over 50%, and significantly decreases processing latency.
+* **Gradient Deactivation (`torch.no_grad()`):** Disables PyTorch's autograd engine during forward-pass inference. This prevents the tracking of gradient histories, cuts memory footprint by over 50%, and significantly decreases processing latency.
 * **Evaluation Mode Configuration (`self.model.eval()`):** Explicitly freezes internal model parameters—deactivating dropout layers and stabilizing batch normalization bounds—guaranteeing deterministic, reproducible classification outputs.
 * **Edge-Case Resilience:** The tokenization layer is explicitly built to process context clues across colloquial phrasing and mixed-language configurations (e.g., Hinglish), avoiding keyword-matching data silos.
 
@@ -29,3 +32,6 @@ To ensure enterprise-level throughput during local inference, the engine incorpo
 ```bash
 git clone [https://github.com/DarshithRaj/sentimentpulse-ai.git](https://github.com/DarshithRaj/sentimentpulse-ai.git)
 cd sentimentpulse-ai
+
+python -m pip install -r requirements.txt
+streamlit run app.py
