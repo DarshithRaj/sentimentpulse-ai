@@ -1,0 +1,6 @@
+review_id,customer_name,review_text,expected_category
+REV_001,Amit Sharma,This product is absolute trash. Completely broken on arrival!,Urgent Support
+REV_002,Priya Patel,Delivery delayed by 5 days but product quality was solid. OK experience.,Standard Query
+REV_003,John Doe,Wow... item melted under normal sunlight. Pure genius design. Immediate refund needed.,Urgent Support
+REV_004,Raj Malhotra,Bahut hi badhiya product hai! Mazaa aa gaya using it daily.,Standard Query
+REV_005,Sarah Connor,The tracking link keeps showing an error. Where is my order?,Standard Query
